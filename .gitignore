@@ -1,9 +1,6 @@
 # Personal config — never commit
 .profile.yml
 
-# Generated output
-dist/
-
 # Python
 __pycache__/
 *.pyc
