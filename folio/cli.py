@@ -363,7 +363,7 @@ def init(
         "anthropic": "claude-sonnet-4-6",
         "openai": "gpt-4o",
         "ollama": "llama3",
-        "openrouter": "anthropic/claude-sonnet-4-6",
+        "openrouter": "anthropic/claude-sonnet-latest",
     }
     model = typer.prompt("AI model", default=model_defaults.get(provider, ""))
 
@@ -413,7 +413,8 @@ def init(
         },
         "stats": {
             "range": stats_range,
-            "show": ["commits", "pull_requests", "issues", "streak", "top_languages", "stars_earned"],
+            "activity_range": "3mo",
+            "show": ["commits", "pull_requests", "issues", "streak", "top_languages"],
             "language_count": 6,
         },
         "theme": {
