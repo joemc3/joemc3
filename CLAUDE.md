@@ -18,6 +18,8 @@ Use the venv interpreter directly — **never** `source .venv/bin/activate`.
 .venv/bin/folio preview             # serve dist/ at localhost:8000
 .venv/bin/folio status              # dry-run diff, no AI
 .venv/bin/folio init                # interactive .profile.yml wizard
+make check                          # the test suite; the pull request gate runs this
+make tidy                           # nothing to tidy here: prints that and exits 0 (no containers or services)
 ```
 
 ## Architecture
@@ -50,10 +52,10 @@ Use the venv interpreter directly — **never** `source .venv/bin/activate`.
 - **No generic AI aesthetic.** No purple gradients, no Inter, no SaaS-landing-page feel. This is a design-forward tool — visual quality is the product. When in doubt, make it distinctive, not "safe."
 - **Use the `frontend-design` skill** for any visual or frontend work (HTML/CSS/SVG templates, the generated site).
 - **Basics before polish.** Core UX flows (`init → generate → preview → push`) must work end-to-end before layering on AI or visual flourishes.
-- **Brainstorm before building.** Use the `brainstorming` skill before features or behavior changes — explore intent first.
+- **Size the process to the work.** The unit of work is what fits sanely in one session. Small and clear: just do it. Medium: agree the approach in chat first, then build. Multi-session or hard to reverse: a short spec Joe reads, then a lean plan. Write tests with the code. One independent review of the whole branch (`/code-review`) before the pull request; one pull request per sitting.
 - **Spec is a starting point.** `docs/superpowers/specs/` was quick-drafted; treat every detail as up for evaluation, not gospel.
 
 ## Where things live
 
-- Spec & implementation plan: `docs/superpowers/`
+- Spec & implementation plan: `docs/superpowers/` (the path is historical; keep new specs there)
 - Tests: `tests/` (pytest; fixtures in `tests/fixtures/`, shared fixtures in `conftest.py`)
