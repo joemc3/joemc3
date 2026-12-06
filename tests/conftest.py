@@ -18,3 +18,9 @@ def tmp_config(tmp_path):
     config_path = tmp_path / ".profile.yml"
     config_path.write_text(config_text)
     return config_path
+
+
+@pytest.fixture(autouse=True)
+def _run_in_tmp_cwd(tmp_path_factory, monkeypatch):
+    """Run every test from a scratch directory so `generate` never writes into the checkout."""
+    monkeypatch.chdir(tmp_path_factory.mktemp("cwd"))
