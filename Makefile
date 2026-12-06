@@ -6,5 +6,4 @@ check:
 	$(PY) -m pytest
 
 tidy:
-	rm -rf .pytest_cache
-	find . -name __pycache__ -not -path "./.venv/*" -type d -prune -exec rm -rf {} +
+	@echo "Nothing to tidy: this repository starts no containers or services."

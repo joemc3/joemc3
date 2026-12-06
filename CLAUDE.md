@@ -19,7 +19,7 @@ Use the venv interpreter directly — **never** `source .venv/bin/activate`.
 .venv/bin/folio status              # dry-run diff, no AI
 .venv/bin/folio init                # interactive .profile.yml wizard
 make check                          # the test suite; the pull request gate runs this
-make tidy                           # remove caches and stray build output (stops nothing; no containers here)
+make tidy                           # nothing to tidy here: prints that and exits 0 (no containers or services)
 ```
 
 ## Architecture
